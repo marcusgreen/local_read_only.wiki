@@ -35,5 +35,16 @@ It can be run with parameters allowing incorporation into scripts in the form
 php toggle.php on
 </code>
 
+## Writable tables
+The following tables remain writable to ensure Moodle pages are still displayed, logs are written, files can be downloaded and backups made
 
-
+sessions,
+logstore_standard_log,
+user_last_access,
+backup_controllers,
+backup_logs,
+userbackup_logs,
+backup_ids_temp,
+backup_courses,
+files,
+user  
