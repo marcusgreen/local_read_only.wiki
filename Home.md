@@ -38,13 +38,13 @@ php toggle.php on
 ## Writable tables
 The following tables remain writable to ensure Moodle pages are still displayed, logs are written, files can be downloaded and backups made
 
-* sessions,
-* logstore_standard_log,
-* user_last_access,
-* backup_controllers,
-* backup_logs,
-* userbackup_logs,
-* backup_ids_temp,
-* backup_courses,
-* files,
+* sessions
+* logstore_standard_log
+* user_last_access
+* backup_controllers
+* backup_logs
+* userbackup_logs
+* backup_ids_temp
+* backup_courses
+* files
 * user  
