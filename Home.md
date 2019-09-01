@@ -27,8 +27,10 @@ Run it with
 <code>
 php toggle.php
 </code>
+
 If you don't add parameters it will show the current status, you will be prompted to enter on or off.
 It can be run with parameters allowing incorporation into scripts in the form 
+
 <code>
 php toggle.php on
 </code>
