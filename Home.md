@@ -48,3 +48,5 @@ The following tables remain writable to ensure Moodle pages are still displayed,
 * backup_courses
 * files
 * user  
+This might be used in the future 
+https://www.php.net/manual/en/function.spl-autoload-register.php
