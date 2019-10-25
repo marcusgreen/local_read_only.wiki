@@ -50,3 +50,8 @@ The following tables remain writable to ensure Moodle pages are still displayed,
 * user  
 This might be used in the future 
 https://www.php.net/manual/en/function.spl-autoload-register.php
+
+
+A discussion on the benefits of a read-only mode can be found here
+https://tracker.moodle.org/browse/MDL-15776
+Though some of that discussion is about a master/slave replication concept which is not what this plugin is aimed at.
