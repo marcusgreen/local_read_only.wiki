@@ -65,6 +65,7 @@ if ($CFG->dbtype === 'mysqli') {
     };
 }
 </code>
+
 This is followed by similar code for the other four database types. Note how class nativedriver extends the specific type of database for this if block.
 
 That sets up the files to be used depending on the dbtype configured in config.php. It also includes Postgres, Oracle and MS SQL server
@@ -90,6 +91,12 @@ This includes an init function in the form
 </code>
 
 This assigns a new instance of readonlydriver to the global $DB variable. 
+At the end of the page the database connection is made with a line that reads.
+
+<code>
+$DB = readonlydriver::init($CFG->dbtype);
+</code>
+
 
 
 This might be used in the future 
