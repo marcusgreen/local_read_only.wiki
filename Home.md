@@ -56,6 +56,7 @@ The following tables remain writable to ensure Moodle pages are still displayed,
 ###  How it works
 In the local/read_only/db.php file there is a sequence of if statements in the form
 <code>
+
 if ($CFG->dbtype === 'mysqli') {
     require_once($driverdir . '/mysqli_native_moodle_recordset.php');
     require_once($driverdir . '/mysqli_native_moodle_database.php');
@@ -78,6 +79,7 @@ There is a class structure in the form
 class readonlydriver extends nativedriver{
 
 This includes an init function in the form
+
 <code>
     public static function init(string $dbtype) {
         global $CFG, $DB;
@@ -87,6 +89,7 @@ This includes an init function in the form
         return $DB;
     }
 </code>
+
 This assigns a new instance of readonlydriver to the global $DB variable. 
 
 
