@@ -55,11 +55,19 @@ The following tables remain writable to ensure Moodle pages are still displayed,
 
 ###  How it works
 In the local/read_only/db.php file there is a sequence of if statements in the form
-
+<code>
 if ($CFG->dbtype === 'mysqli') {
     require_once($driverdir . '/mysqli_native_moodle_recordset.php');
-etc etc
+    require_once($driverdir . '/mysqli_native_moodle_database.php');
+    require_once($driverdir . '/mysqli_native_moodle_temptables.php');
+    class nativedriver extends mysqli_native_moodle_database{ //<======== NOTE!
+    };
+}
+</code>
+This is followed by similar code for the other four database types. Note how class nativedriver extends the specific type of database for this if block.
+
 That sets up the files to be used depending on the dbtype configured in config.php. It covers
+
 mysqli
 pgsql
 pgsql
@@ -68,6 +76,18 @@ sqlsrv
 
 There is a class structure in the form 
 class readonlydriver extends nativedriver{
+
+This includes an init function in the form
+<code>
+    public static function init(string $dbtype) {
+        global $CFG, $DB;
+        $CFG->dbtype = $dbtype;
+        $DB = new readonlydriver();
+        $DB->connect($CFG->dbhost, $CFG->dbuser, $CFG->dbpass, $CFG->dbname, $CFG->prefix);
+        return $DB;
+    }
+</code>
+This assigns a new instance of readonlydriver to the global $DB variable. 
 
 
 This might be used in the future 
