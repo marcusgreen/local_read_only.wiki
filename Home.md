@@ -8,15 +8,16 @@ This may be useful where there is a need for an archive version of Moodle that k
 It has been tested with MySQL and Postgres, should also work with MS SQL Server and Oracle.
 It requires a  new line in config.php 
 
-<code>
+```
 include_once(__DIR__.'/local/read_only/db.php');
-</code>
+```
 
 just before the line that reads
 
-<code>
+
+```
 require_once(__DIR__ . '/lib/setup.php');
-</code>
+```
 
 A settings panel is available at 
 
@@ -28,16 +29,16 @@ This allows read only to be enabled and disabled and for changing the warning ba
 A command line utility for enabling and disabling is available in local\read_only\cli\toggle.php
 Run it with 
 
-<code>
+```
 php toggle.php
-</code>
+```
 
 If you don't add parameters it will show the current status, you will be prompted to enter on or off.
 It can be run with parameters allowing incorporation into scripts in the form 
 
-<code>
+```
 php toggle.php on
-</code>
+```
 
 ## Writable tables
 The following tables remain writable to ensure Moodle pages are still displayed, logs are written, files can be downloaded and backups made
@@ -57,13 +58,6 @@ The following tables remain writable to ensure Moodle pages are still displayed,
 In the local/read_only/db.php file there is a sequence of if statements in the form
 
 ```javascript
-function fancyAlert(arg) {
-  if(arg) {
-    $.facebox({div:'#foo'})
-  }
-}
-```
-
 if ($CFG->dbtype === 'mysqli') {
     require_once($driverdir . '/mysqli_native_moodle_recordset.php');
     require_once($driverdir . '/mysqli_native_moodle_database.php');
@@ -71,8 +65,7 @@ if ($CFG->dbtype === 'mysqli') {
     class nativedriver extends mysqli_native_moodle_database{ //<======== NOTE!
     };
 }
-`
-
+```
 This is followed by similar code for the other four database types. Note how class nativedriver extends the specific type of database for this if block.
 
 That sets up the files to be used depending on the dbtype configured in config.php. It also includes Postgres, Oracle and MS SQL server
@@ -100,10 +93,9 @@ This includes an init function in the form
 This assigns a new instance of readonlydriver to the global $DB variable. 
 At the end of the page the database connection is made with a line that reads.
 
-<code>
+```
 $DB = readonlydriver::init($CFG->dbtype);
-</code>
-
+```
 
 
 This might be used in the future 
