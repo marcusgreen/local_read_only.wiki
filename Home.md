@@ -57,7 +57,6 @@ The following tables remain writable to ensure Moodle pages are still displayed,
 In the local/read_only/db.php file there is a sequence of if statements in the form
 
 `
-
 if ($CFG->dbtype === 'mysqli') {
     require_once($driverdir . '/mysqli_native_moodle_recordset.php');
     require_once($driverdir . '/mysqli_native_moodle_database.php');
