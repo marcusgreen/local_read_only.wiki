@@ -1,7 +1,12 @@
 ### Read only Moodle 
-A Moodle local plugin that toggles Moodle to read-only mode. Database changes are silently discarded.
-Tested with MySQL and Postgres, should also work with MS SQL Server and Oracle.
-Requires a line in config.php 
+A local plugin that acts as a read-only database driver where database updates are silently discarded.
+Some essential tables are still written to to allow things like login, file downloads and new log records.
+(See list later on). User who have the site_admin role are exempt and updates will work for them as if the standard database driver was enabled.
+
+This may be useful where there is a need for an archive version of Moodle that keeps data 'frozen' but allows users to still see and download items.
+
+It has been tested with MySQL and Postgres, should also work with MS SQL Server and Oracle.
+It requires a  new line in config.php 
 
 <code>
 include_once(__DIR__.'/local/read_only/db.php');
@@ -13,7 +18,6 @@ just before the line that reads
 require_once(__DIR__ . '/lib/setup.php');
 </code>
 
-It works by silently throwing away database updates, except for a small set of tables that need to change for Moodle pages to display normally.
 A settings panel is available at 
 
 your.moodle.site/admin/settings.php?section=local_read_only
@@ -48,6 +52,24 @@ The following tables remain writable to ensure Moodle pages are still displayed,
 * backup_courses
 * files
 * user  
+
+###  How it works
+In the local/read_only/db.php file there is a sequence of if statements in the form
+
+if ($CFG->dbtype === 'mysqli') {
+    require_once($driverdir . '/mysqli_native_moodle_recordset.php');
+etc etc
+That sets up the files to be used depending on the dbtype configured in config.php. It covers
+mysqli
+pgsql
+pgsql
+oci
+sqlsrv
+
+There is a class structure in the form 
+class readonlydriver extends nativedriver{
+
+
 This might be used in the future 
 https://www.php.net/manual/en/function.spl-autoload-register.php
 
