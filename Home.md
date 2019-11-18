@@ -80,7 +80,7 @@ class readonlydriver extends nativedriver{
 
 This includes an init function in the form
 
-<code>
+```
     public static function init(string $dbtype) {
         global $CFG, $DB;
         $CFG->dbtype = $dbtype;
@@ -88,7 +88,7 @@ This includes an init function in the form
         $DB->connect($CFG->dbhost, $CFG->dbuser, $CFG->dbpass, $CFG->dbname, $CFG->prefix);
         return $DB;
     }
-</code>
+```
 
 This assigns a new instance of readonlydriver to the global $DB variable. 
 At the end of the page the database connection is made with a line that reads.
