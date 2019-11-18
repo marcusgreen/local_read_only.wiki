@@ -55,7 +55,8 @@ The following tables remain writable to ensure Moodle pages are still displayed,
 
 ###  How it works
 In the local/read_only/db.php file there is a sequence of if statements in the form
-<code>
+
+`
 
 if ($CFG->dbtype === 'mysqli') {
     require_once($driverdir . '/mysqli_native_moodle_recordset.php');
@@ -64,7 +65,7 @@ if ($CFG->dbtype === 'mysqli') {
     class nativedriver extends mysqli_native_moodle_database{ //<======== NOTE!
     };
 }
-</code>
+`
 
 This is followed by similar code for the other four database types. Note how class nativedriver extends the specific type of database for this if block.
 
