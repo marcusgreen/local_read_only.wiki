@@ -101,6 +101,11 @@ At the end of the page the database connection is made with a line that reads.
 $DB = readonlydriver::init($CFG->dbtype);
 ```
 
+I did a presentation on this plugin at MoodleMoot UK 2019, where I compared it with the frozen context feature introduced with Moodle 3.6.
+https://assets.moodlemoot.org/sites/91/20190424131255/3.-Read-Only-Moodle-Marcus-Green-_-Titus-Learning.pdf
+
+Note that the plugin has changed since then, at the time it only supported MySQL.
+
 
 This might be used in the future 
 https://www.php.net/manual/en/function.spl-autoload-register.php
