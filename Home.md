@@ -80,7 +80,9 @@ That sets up the files to be used depending on the dbtype configured in config.p
 * sqlsrv
 
 There is a class structure in the form 
+```
 class readonlydriver extends nativedriver{
+```
 
 This includes an init function in the form
 
