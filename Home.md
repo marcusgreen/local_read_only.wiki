@@ -70,7 +70,6 @@ This is followed by similar code for the other four database types. Note how cla
 
 That sets up the files to be used depending on the dbtype configured in config.php. It also includes Postgres, Oracle and MS SQL server
 
-* mysqli
 * pgsql
 * oci
 * sqlsrv
