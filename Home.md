@@ -26,7 +26,7 @@ your.moodle.site/admin/settings.php?section=local_read_only
 This allows read only to be enabled and disabled and for changing the warning banner that will be displayed on every page.
 
 ## Toggle from the command line
-A command line utility for enabling and disabling is available in local\read_only\cli\toggle.php
+A command line utility for enabling and disabling is available in local\read_only\cli\toggle.php.
 Run it with 
 
 ```
@@ -58,7 +58,9 @@ The following tables remain writable to ensure Moodle pages are still displayed,
 * user  
 
 ###  How it works
-In the local/read_only/db.php file there is a sequence of if statements in the form
+Moodle does not directly support database drivers as plugins, but this plugin uses the modular architecture of the code to work around this by dynamically replacing the installed database driver each time there is a call to the database api.
+
+In the local/read_only/db.php file which is loaded through config.php there is a sequence of if statements in the form
 
 ```javascript
 if ($CFG->dbtype === 'mysqli') {
