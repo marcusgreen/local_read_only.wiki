@@ -31,6 +31,9 @@ Run it with
 
 ```
 php toggle.php
+read_only is currently: on
+type off to disable
+: 
 ```
 
 If you don't add parameters it will show the current status, you will be prompted to enter on or off.
