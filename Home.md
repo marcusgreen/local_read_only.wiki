@@ -102,6 +102,13 @@ At the end of the page the database connection is made with a line that reads.
 ```
 $DB = readonlydriver::init($CFG->dbtype);
 ```
+
+###  Automated tests
+
+It is not possible to use standard PHPUnit tests with this plugin because phpunit needs read/write access to the database in order to work. For this reason there is a stand alone file to run automated tests without phpunit and can be found in 
+
+local_read_only/tests/dbtest.php
+
 ###  Appendix
 
 I did a presentation on this plugin at MoodleMoot UK 2019, where I compared it with the frozen context feature introduced with Moodle 3.6.
