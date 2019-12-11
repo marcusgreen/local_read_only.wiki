@@ -89,7 +89,7 @@ class readonlydriver extends nativedriver{
 
 This includes an init function in the form
 
-```
+```javascript
     public static function init(string $dbtype) {
         global $CFG, $DB;
         $CFG->dbtype = $dbtype;
