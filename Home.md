@@ -1,6 +1,6 @@
 ### Read only Moodle 
 
-Contact Moodle Partner [https://www.tituslearning.com](https://www.tituslearning.com) for development or consultancy on this plugin.
+Contact Moodle Partner [https://www.catalyst-eu.net/](https://www.catalyst-eu.net/) for development or consultancy on this plugin.
 
 This is a local plugin that acts as a read-only database driver where database updates are silently discarded.
 Some essential tables are still written to to allow things like login, file downloads and new log records.
